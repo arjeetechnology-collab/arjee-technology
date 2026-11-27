@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://arjeetechnology-collab.github.io/arjee-technology/sitemap.xml
