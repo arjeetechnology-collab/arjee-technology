@@ -85,6 +85,64 @@ section{padding:82px 0}.head{margin-bottom:36px}.head h2,.about h2{letter-spacin
 @media(max-width:760px){section{padding:62px 0}.hero{padding:62px 0 54px}.hero-grid{gap:26px;min-height:0}.hero-note{padding:21px}.quick-links{margin-top:18px}.deliverable-grid{grid-template-columns:1fr}.footer-main{grid-template-columns:1fr 1fr;gap:25px}.footer-brand{grid-column:1/-1}.cta{padding:62px 0}.faq-list summary{font-size:.95rem}}
 @media(max-width:430px){.footer-main{grid-template-columns:1fr}.footer-brand{grid-column:auto}.hero h1{font-size:2.35rem}.hero-controls{gap:8px}.hero-controls span{display:none}}
 
+
+/* ARJEE chatbot UX refinement v2 — compact, readable and screen-aware */
+.ai-chat-section{
+  right:22px; left:auto; bottom:88px; width:min(372px,calc(100vw - 28px));
+  padding:0; z-index:1000;
+}
+.ai-chat-section>.wrap{width:100%;max-width:none;margin:0}
+.chat-card{
+  width:100%; height:min(570px,calc(100dvh - 118px)); max-height:min(570px,calc(100dvh - 118px));
+  min-height:390px; border:1px solid #d8e5ec; border-radius:18px;
+  box-shadow:0 18px 58px rgba(7,29,52,.27); background:#fff;
+}
+.chat-heading{padding:15px 16px 14px;gap:12px;align-items:flex-start;flex:0 0 auto}
+.chat-kicker{font-size:.64rem;letter-spacing:.11em}
+.chat-heading h2{font-size:1.05rem;line-height:1.24;margin:5px 0 5px;max-width:260px}
+.chat-heading p{font-size:.78rem;line-height:1.42;max-width:270px;color:#e6f1f7}
+.chat-head-actions{gap:8px;flex-shrink:0}
+.chat-status{display:inline-flex;align-items:center;gap:5px;white-space:nowrap;font-size:.62rem;padding:5px 7px}
+.chat-status i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#8ce0d4}
+.chat-close{width:30px;height:30px;min-width:30px;font-size:1.2rem}
+.chat-window{height:auto;min-height:0;flex:1 1 auto;overflow-y:auto;overscroll-behavior:contain;padding:14px 13px;background:#f6f9fb;gap:12px;scrollbar-width:thin;scrollbar-color:#b7cbd5 transparent}
+.chat-message{max-width:96%;gap:7px}
+.chat-avatar{width:24px;height:24px;flex-basis:24px;font-size:.66rem}
+.chat-bubble{max-width:100%;padding:10px 12px;font-size:.82rem;line-height:1.55;border-radius:4px 12px 12px 12px;box-shadow:0 2px 7px rgba(16,43,80,.035)}
+.chat-message.user .chat-bubble{border-radius:12px 4px 12px 12px}
+.chat-suggestions{flex:0 0 auto;display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px 7px;border-top:1px solid #edf1f4;background:#fff}
+.chat-suggestions button{font-size:.68rem;padding:6px 9px;line-height:1.2;background:#f7fbfc;border-color:#d8e6e9;color:#17656b;transition:background .15s,border-color .15s}
+.chat-suggestions button:hover,.chat-suggestions button:focus-visible{background:#e8f6f4;border-color:#8bcac2}
+.chat-form{flex:0 0 auto;gap:7px;padding:7px 12px 8px;background:#fff}
+.chat-form input{height:42px;min-height:42px;padding:9px 11px;border-radius:10px;font-size:.84rem;background:#fff}
+.chat-form input:focus{outline:3px solid #c8eeea;border-color:#138f88}
+.chat-form button{min-width:68px;height:42px;border-radius:10px;padding:0 12px;font-size:.82rem;background:#087f83;color:#fff}
+.chat-form button:hover{background:#066d72}
+.chat-disclaimer{flex:0 0 auto;padding:0 13px 11px;margin:0;background:#fff;color:#748392;font-size:.63rem;line-height:1.42}
+.chat-disclaimer a{font-weight:750;text-decoration:underline;text-underline-offset:2px}
+.chat-launcher-wrap{right:22px;bottom:18px;z-index:1001}
+.chat-launcher{padding:11px 16px;border-radius:24px;font-size:.86rem;background:#087f83;box-shadow:0 7px 22px rgba(16,43,80,.2)}
+.chat-launcher:hover{background:#066d72;transform:translateY(-1px)}
+.chat-launcher:focus-visible,.chat-close:focus-visible,.chat-form button:focus-visible,.chat-suggestions button:focus-visible{outline:3px solid #f3bd62;outline-offset:2px}
+@media(max-width:760px){
+ .ai-chat-section{left:12px;right:12px;bottom:76px;width:auto}
+ .chat-card{height:min(610px,calc(100dvh - 94px));max-height:calc(100dvh - 94px);min-height:340px;border-radius:16px}
+ .chat-heading{padding:13px 14px 12px}
+ .chat-heading h2{font-size:1rem;max-width:245px}
+ .chat-heading p{font-size:.75rem}
+ .chat-status{font-size:.59rem}
+ .chat-window{padding:12px 10px}
+ .chat-bubble{font-size:.81rem}
+ .chat-launcher-wrap{right:12px;bottom:12px}
+}
+@media(max-width:390px){
+ .chat-status{display:none}
+ .chat-heading h2{max-width:230px}
+ .chat-suggestions{gap:5px;padding-left:9px;padding-right:9px}
+ .chat-suggestions button{font-size:.64rem;padding:6px 7px}
+}
+@media(prefers-reduced-motion:reduce){.chat-launcher,.chat-suggestions button{transition:none}}
+
 </style>
 </head>
 <body>
@@ -225,20 +283,20 @@ section{padding:82px 0}.head{margin-bottom:36px}.head h2,.about h2{letter-spacin
 <section class="cta"><div class="wrap"><div class="section-kicker cta-kicker">Start with a conversation</div><h2>Bring us the workflow question.<br>Let’s explore it together.</h2><p>Share a short, non-confidential outline of the challenge. We can use an introductory discussion to understand the context and assess whether a future, clearly scoped engagement may be appropriate.</p><div class="cta-actions"><a class="btn" href="#contact">Send an enquiry <span aria-hidden="true">→</span></a><a class="cta-secondary" href="#ai-chat" data-open-chat>Ask the website assistant</a></div></div></section>
 </main>
 <div class="notice"><div class="wrap"><b>Important:</b> ARJEE Technology is a proposed venture and is not represented on this website as a registered legal entity. The website describes potential areas being explored, not currently staffed or guaranteed services. Any future engagement is subject to legal establishment, agreed scope, qualified resourcing, contracts and applicable privacy, security and regulatory requirements. No patient information or production-system access will be sought before appropriate legal, contractual and security safeguards are in place. The RCM workflow section is educational and is not medical, coding, billing or legal advice.</div></div>
-<section class="ai-chat-section" id="ai-chat" role="dialog" aria-modal="true" aria-labelledby="chatTitle" aria-label="Chat with ARJEE AI assistant" aria-hidden="true" tabindex="-1"><div class="wrap"><div class="chat-card"><div class="chat-heading"><div><span class="chat-kicker">ARJEE DIGITAL ASSISTANT</span><h2 id="chatTitle">Let's talk about your healthcare workflow.</h2><p>Ask about our areas of focus, a possible pilot, or how to start a conversation.</p></div><div class="chat-head-actions"><span class="chat-status">AI website assistant</span><button type="button" class="chat-close" id="chatClose" aria-label="Close chat">×</button></div></div><div class="chat-window" id="chatWindow" aria-live="polite"><div class="chat-message assistant"><span class="chat-avatar">A</span><div class="chat-bubble">Hello! I’m ARJEE’s AI website assistant. How can I help you today? Please don’t share patient details or other confidential health information.</div></div></div><div class="chat-suggestions"><button type="button" data-prompt="What healthcare RCM capabilities is ARJEE exploring?">RCM capabilities</button><button type="button" data-prompt="I would like to discuss a pilot project.">Discuss a pilot</button><button type="button" data-prompt="Can ARJEE build a customised coding tool to run validation checks before claim submission?">Custom coding tool</button><button type="button" data-prompt="How can ARJEE support healthcare technology teams?">Technology support</button></div><form id="chatForm" class="chat-form"><label class="sr-only" for="chatInput">Your message</label><input id="chatInput" type="text" maxlength="2000" placeholder="Type your message..." autocomplete="off" required><button id="chatSend" type="submit">Send <span aria-hidden="true">➤</span></button></form><p class="chat-disclaimer">Messages are sent to an AI service to generate replies. Do not enter PHI, patient identifiers, claim numbers, credentials or confidential business information. Use fictional examples only. <a href="mailto:arjeetechnology@gmail.com">Prefer email?</a></p></div></div></section>
+<section class="ai-chat-section" id="ai-chat" role="region" aria-labelledby="chatTitle" aria-label="Chat with ARJEE AI assistant" aria-hidden="true" tabindex="-1"><div class="wrap"><div class="chat-card"><div class="chat-heading"><div><span class="chat-kicker">ARJEE DIGITAL ASSISTANT</span><h2 id="chatTitle">Let's talk about your healthcare workflow.</h2><p>Quick answers about RCM workflows, technology interests and possible next steps.</p></div><div class="chat-head-actions"><span class="chat-status"><i></i> Free FAQ assistant</span><button type="button" class="chat-close" id="chatClose" aria-label="Close chat">×</button></div></div><div class="chat-window" id="chatWindow" aria-live="polite"><div class="chat-message assistant"><span class="chat-avatar">A</span><div class="chat-bubble">Hello! I’m ARJEE’s Website assistant · FAQ mode. How can I help you today? Please don’t share patient details or other confidential health information.</div></div></div><div class="chat-suggestions"><button type="button" data-prompt="What healthcare RCM capabilities is ARJEE exploring?">RCM capabilities</button><button type="button" data-prompt="I would like to discuss a pilot project.">Discuss a pilot</button><button type="button" data-prompt="Can ARJEE build a customised coding tool to run validation checks before claim submission?">Custom coding tool</button><button type="button" data-prompt="How can ARJEE support healthcare technology teams?">Technology support</button></div><form id="chatForm" class="chat-form"><label class="sr-only" for="chatInput">Your message</label><input id="chatInput" type="text" maxlength="2000" placeholder="Type your message..." autocomplete="off" required><button id="chatSend" type="submit">Send <span aria-hidden="true">➤</span></button></form><p class="chat-disclaimer">This assistant uses a prepared knowledge base and does not connect to an external AI service. Do not enter PHI, patient identifiers, claim numbers, credentials or confidential business information. Use fictional examples only. <a href="mailto:arjeetechnology@gmail.com">Prefer email?</a></p></div></div></section>
 <div class="chat-launcher-wrap"><button type="button" class="chat-launcher" id="chatLauncher" aria-label="Open ARJEE AI chat"><span>✦</span> Ask ARJEE</button></div>
 <style>
 /* Friendly, accessible chat panel */
-.ai-chat-section{display:none;position:fixed;inset:auto 22px 92px auto;z-index:1000;padding:0;align-items:flex-end;justify-content:flex-end;pointer-events:none;width:min(420px,calc(100vw - 28px));}
-.ai-chat-section.chat-open{display:flex;pointer-events:none}.ai-chat-section>.wrap{width:100%;margin:0;pointer-events:none}.chat-card{pointer-events:auto}
-.chat-card{width:100%;max-height:min(720px,calc(100vh - 48px));margin:0;background:#fff;border:1px solid #dce8ee;border-radius:20px;box-shadow:0 24px 80px #061a2d45;overflow:hidden;display:flex;flex-direction:column}
-.chat-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 22px;background:linear-gradient(120deg,#102b50,#164d70 70%,#137f82);color:#fff}
-.chat-kicker{font-size:.68rem;letter-spacing:.13em;font-weight:800;color:#9ce5db}.chat-heading h2{font-size:1.25rem;line-height:1.25;margin:7px 0;color:#fff}.chat-heading p{font-size:.9rem;line-height:1.45;margin:0;color:#e1edf6}
-.chat-head-actions{display:flex;align-items:center;gap:8px}.chat-status{white-space:nowrap;border:1px solid #ffffff45;border-radius:30px;padding:6px 9px;font-size:.7rem}.chat-status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#79e3b1;margin-right:5px}.chat-close{width:34px;height:34px;border:1px solid #ffffff65;border-radius:50%;background:#ffffff16;color:white;font-size:1.35rem;line-height:1;cursor:pointer}
-.chat-window{height:320px;min-height:180px;overflow:auto;padding:18px;background:#f8fbfc;display:flex;flex-direction:column;gap:12px}.chat-message{display:flex;align-items:flex-start;gap:8px;max-width:92%}.chat-message.user{align-self:flex-end;flex-direction:row-reverse}.chat-avatar{width:28px;height:28px;flex:0 0 28px;border-radius:50%;display:grid;place-items:center;background:#dff5f1;color:#087d73;font-size:.75rem;font-weight:800}.chat-message.user .chat-avatar{background:#dce9f7;color:#174a73}.chat-bubble{padding:10px 12px;border-radius:4px 13px 13px 13px;background:#fff;border:1px solid #e2ebef;color:#23394c;font-size:.91rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.chat-message.user .chat-bubble{background:#eaf3fb;border-color:#d5e5f2;border-radius:13px 4px 13px 13px}
-.chat-suggestions{display:flex;gap:7px;flex-wrap:wrap;padding:12px 16px 2px}.chat-suggestions button{border:1px solid #cfe1e7;background:#f5fafb;color:#176a70;border-radius:20px;padding:7px 10px;font-size:.76rem;cursor:pointer}.chat-form{display:flex;gap:8px;padding:12px 16px 8px}.chat-form input{flex:1;min-width:0;border:1px solid #cbdbe2;border-radius:10px;padding:12px;font:inherit;font-size:.92rem;outline-color:#159b9a}.chat-form button{border:0;border-radius:10px;background:#087f83;color:#fff;font-weight:750;padding:0 16px;cursor:pointer}.chat-form button:disabled{opacity:.55;cursor:wait}.chat-disclaimer{padding:0 16px 14px;margin:0;color:#71808c;font-size:.7rem;line-height:1.45}.chat-disclaimer a{color:#087f83}.chat-launcher-wrap{position:fixed;right:22px;bottom:22px;z-index:1001}.chat-launcher{border:0;border-radius:30px;padding:14px 19px;background:#087f83;color:#fff;font-weight:800;box-shadow:0 8px 28px #102b5033;cursor:pointer}.chat-launcher span{margin-right:6px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.ai-chat-section{display:none;position:fixed;right:24px;bottom:88px;z-index:1000;width:min(390px,calc(100vw - 32px));padding:0;pointer-events:none}
+.ai-chat-section.chat-open{display:block}.ai-chat-section>.wrap{width:100%;margin:0;pointer-events:none}.chat-card{pointer-events:auto}
+.chat-card{width:100%;max-height:min(610px,calc(100dvh - 120px));margin:0;background:#fff;border:1px solid #dce8ee;border-radius:18px;box-shadow:0 18px 55px rgba(6,26,45,.25);overflow:hidden;display:flex;flex-direction:column}
+.chat-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:17px 18px;background:linear-gradient(120deg,#102b50,#164d70 70%,#137f82);color:#fff}
+.chat-kicker{font-size:.66rem;letter-spacing:.12em;font-weight:800;color:#9ce5db}.chat-heading h2{font-size:1.12rem;line-height:1.25;margin:6px 0;color:#fff}.chat-heading p{font-size:.83rem;line-height:1.45;margin:0;color:#e1edf6}
+.chat-head-actions{display:flex;align-items:center;gap:7px}.chat-status{white-space:nowrap;border:1px solid #ffffff45;border-radius:30px;padding:5px 8px;font-size:.66rem}.chat-status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#79e3b1;margin-right:5px}.chat-close{width:32px;height:32px;border:1px solid #ffffff65;border-radius:50%;background:#ffffff16;color:white;font-size:1.3rem;line-height:1;cursor:pointer}
+.chat-window{height:255px;min-height:150px;overflow:auto;padding:14px;background:#f8fbfc;display:flex;flex-direction:column;gap:10px}.chat-message{display:flex;align-items:flex-start;gap:7px;max-width:94%}.chat-message.user{align-self:flex-end;flex-direction:row-reverse}.chat-avatar{width:25px;height:25px;flex:0 0 25px;border-radius:50%;display:grid;place-items:center;background:#dff5f1;color:#087d73;font-size:.7rem;font-weight:800}.chat-message.user .chat-avatar{background:#dce9f7;color:#174a73}.chat-bubble{padding:9px 11px;border-radius:4px 12px 12px 12px;background:#fff;border:1px solid #e2ebef;color:#23394c;font-size:.86rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}.chat-message.user .chat-bubble{background:#eaf3fb;border-color:#d5e5f2;border-radius:12px 4px 12px 12px}
+.chat-suggestions{display:flex;gap:6px;flex-wrap:wrap;padding:10px 13px 2px}.chat-suggestions button{border:1px solid #cfe1e7;background:#f5fafb;color:#176a70;border-radius:18px;padding:6px 9px;font-size:.72rem;cursor:pointer}.chat-form{display:flex;gap:7px;padding:10px 13px 7px}.chat-form input{flex:1;min-width:0;border:1px solid #cbdbe2;border-radius:9px;padding:10px;font:inherit;font-size:.88rem;outline-color:#159b9a}.chat-form button{border:0;border-radius:9px;background:#087f83;color:#fff;font-weight:750;padding:0 14px;cursor:pointer}.chat-form button:disabled{opacity:.55;cursor:wait}.chat-disclaimer{padding:0 13px 12px;margin:0;color:#71808c;font-size:.67rem;line-height:1.4}.chat-disclaimer a{color:#087f83}.chat-launcher-wrap{position:fixed;right:22px;bottom:20px;z-index:1001}.chat-launcher{border:0;border-radius:28px;padding:12px 17px;background:#087f83;color:#fff;font-weight:800;box-shadow:0 7px 22px #102b5030;cursor:pointer}.chat-launcher span{margin-right:6px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .skip-link{position:absolute;left:-999px;top:8px;background:#fff;color:#102b50;padding:10px 14px;z-index:2000;border-radius:8px}.skip-link:focus{left:8px}.menu-toggle{display:none;border:1px solid #d6e2e8;background:#fff;color:#102b50;border-radius:9px;padding:9px 12px;font-size:1rem}.links a:focus-visible,.btn:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #f0b44d;outline-offset:3px}
-@media(max-width:760px){.ai-chat-section{inset:auto 12px 78px 12px;width:auto;align-items:flex-end;justify-content:center}.chat-card{max-height:calc(100dvh - 100px);border-radius:18px}.chat-window{height:min(42dvh,340px)}.chat-heading{padding:17px}.chat-heading h2{font-size:1.12rem}.chat-launcher-wrap{right:12px;bottom:12px}.chat-launcher{padding:12px 15px}.menu-toggle{display:inline-flex;align-items:center;gap:7px}.nav{position:relative;align-items:center}.links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;padding:12px;border:1px solid #e4edf2;border-radius:0 0 14px 14px;box-shadow:0 14px 24px #102b5015;flex-direction:column;align-items:stretch;z-index:20}.links.menu-open{display:flex}.links a{padding:9px 7px}.links a:not(.btn){display:block}}
+@media(max-width:760px){.ai-chat-section{right:12px;left:12px;bottom:76px;width:auto}.chat-card{max-height:calc(100dvh - 100px);border-radius:16px}.chat-window{height:min(34dvh,280px)}.chat-heading{padding:15px}.chat-heading h2{font-size:1.05rem}.chat-launcher-wrap{right:12px;bottom:12px}.chat-launcher{padding:12px 15px}.menu-toggle{display:inline-flex;align-items:center;gap:7px}.nav{position:relative;align-items:center}.links{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;padding:12px;border:1px solid #e4edf2;border-radius:0 0 14px 14px;box-shadow:0 14px 24px #102b5015;flex-direction:column;align-items:stretch;z-index:20}.links.menu-open{display:flex}.links a{padding:9px 7px}.links a:not(.btn){display:block}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 /* Contact form: clear, accessible enquiry flow */
@@ -254,18 +312,35 @@ const ARJEE_CHAT_API = "https://arjee-ai-chat.arjeetechnology.workers.dev";
  const panel=document.getElementById('ai-chat'),windowEl=document.getElementById('chatWindow'),form=document.getElementById('chatForm'),input=document.getElementById('chatInput'),send=document.getElementById('chatSend');
  if(!panel||!windowEl||!form)return;
  const history=[];let busy=false;
- function openChat(){panel.classList.add('chat-open');panel.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>input.focus(),100);}
- function closeChat(){panel.classList.remove('chat-open');panel.setAttribute('aria-hidden','true');document.body.style.overflow='';document.getElementById('chatLauncher')?.focus();}
+ function openChat(){panel.classList.add('chat-open');panel.setAttribute('aria-hidden','false');setTimeout(()=>input.focus(),80);}
+ function closeChat(){panel.classList.remove('chat-open');panel.setAttribute('aria-hidden','true');document.getElementById('chatLauncher')?.focus();}
  function addMessage(role,text){const row=document.createElement('div');row.className='chat-message '+role;const avatar=document.createElement('span');avatar.className='chat-avatar';avatar.textContent=role==='assistant'?'A':'You';const bubble=document.createElement('div');bubble.className='chat-bubble';bubble.textContent=text;row.append(avatar,bubble);windowEl.append(row);windowEl.scrollTop=windowEl.scrollHeight;return row;}
- async function sendMessage(text){if(!text.trim()||busy)return;const clean=text.trim();addMessage('user',clean);history.push({role:'user',content:clean});input.value='';busy=true;send.disabled=true;send.textContent='Sending…';const typing=addMessage('assistant','Thinking…');
-  try{const response=await fetch(ARJEE_CHAT_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});let data={};try{data=await response.json()}catch{}if(!response.ok)throw new Error(data.error||('Request failed ('+response.status+')'));const reply=data.reply||data.message||'I could not prepare a reply. Please try again.';typing.querySelector('.chat-bubble').textContent=reply;history.push({role:'assistant',content:reply});}
-  catch(err){typing.querySelector('.chat-bubble').textContent='I’m unable to connect right now. Please try again in a moment, or email arjeetechnology@gmail.com.';console.error('ARJEE chat error:',err);}
-  finally{busy=false;send.disabled=false;send.innerHTML='Send <span aria-hidden="true">➤</span>';input.focus();windowEl.scrollTop=windowEl.scrollHeight;}
+ async function sendMessage(text){
+  if(!text.trim()||busy)return;
+  const clean=text.trim();addMessage('user',clean);
+  const requestHistory=[...history,{role:'user',content:clean}].slice(-12);
+  input.value='';busy=true;send.disabled=true;send.textContent='Sending…';
+  const typing=addMessage('assistant','Thinking…');
+  try{
+   const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),30000);
+   let response;
+   try{response=await fetch(ARJEE_CHAT_API,{method:'POST',mode:'cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:requestHistory}),signal:controller.signal});}
+   finally{clearTimeout(timeout);}
+   let data={};try{data=await response.json()}catch{}
+   if(!response.ok)throw new Error(data.error||('Request failed ('+response.status+')'));
+   if(typeof data.reply!=='string'||!data.reply.trim())throw new Error('The assistant returned an empty response.');
+   const reply=data.reply.trim();typing.querySelector('.chat-bubble').textContent=reply;
+   history.push({role:'user',content:clean},{role:'assistant',content:reply});
+  }catch(err){
+   const reason=err.name==='AbortError'?'The request took too long. Please try again.':(err.message||'Network or server error.');
+   typing.querySelector('.chat-bubble').textContent='Sorry, I could not get a reply. '+reason+' You can also email arjeetechnology@gmail.com.';
+   console.error('ARJEE chat error:',err);
+  }finally{busy=false;send.disabled=false;send.innerHTML='Send <span aria-hidden="true">➤</span>';input.focus();windowEl.scrollTop=windowEl.scrollHeight;}
  }
  form.addEventListener('submit',e=>{e.preventDefault();sendMessage(input.value)});
  document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>sendMessage(b.dataset.prompt)));
  document.getElementById('chatLauncher')?.addEventListener('click',openChat);document.getElementById('chatClose')?.addEventListener('click',closeChat);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('chat-open'))closeChat()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('chat-open'))closeChat()});
  document.querySelectorAll('[data-open-chat]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openChat()}));
  const walkthroughSteps=[
  ['Front desk and registration','Capture accurate demographic, subscriber and insurance details at registration.','Why it matters: errors at the start can create downstream eligibility and claim issues.'],
