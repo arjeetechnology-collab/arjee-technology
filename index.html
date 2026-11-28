@@ -143,6 +143,67 @@ section{padding:82px 0}.head{margin-bottom:36px}.head h2,.about h2{letter-spacin
 }
 @media(prefers-reduced-motion:reduce){.chat-launcher,.chat-suggestions button{transition:none}}
 
+
+/* ARJEE chat UX refinement v3: stable panel sizing and readable conversation */
+.ai-chat-section{
+  width:min(430px,calc(100vw - 36px));
+  right:24px; left:auto; bottom:88px;
+}
+.ai-chat-section.chat-open{display:block}
+.ai-chat-section>.wrap{width:100%;max-width:none;margin:0}
+.chat-card{
+  display:flex; flex-direction:column; width:100%;
+  height:min(680px,calc(100dvh - 124px));
+  min-height:0; max-height:calc(100dvh - 124px);
+  overflow:hidden;
+}
+.chat-heading{flex:0 0 auto; min-width:0}
+.chat-heading>div:first-child{min-width:0}
+.chat-head-actions{flex:0 0 auto}
+.chat-window{
+  display:flex; flex:1 1 0%; height:auto !important; min-height:0; max-height:none;
+  overflow-x:hidden; overflow-y:auto; overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch; scroll-behavior:smooth;
+  align-items:stretch;
+}
+.chat-message{width:100%; max-width:100%;}
+.chat-bubble{max-width:min(100%,360px); font-size:.92rem; line-height:1.58; overflow-wrap:anywhere}
+.chat-suggestions,.chat-form,.chat-disclaimer{flex:0 0 auto; position:relative; z-index:1}
+.chat-suggestions{max-height:112px; overflow-y:auto; align-content:flex-start}
+.chat-disclaimer{max-height:58px; overflow-y:auto}
+.chat-launcher-wrap{z-index:1001}
+@media(min-width:761px){
+  .chat-card{height:min(700px,calc(100dvh - 130px));}
+  .chat-window{padding:18px 16px; gap:14px}
+  .chat-bubble{font-size:.94rem; padding:12px 14px}
+  .chat-suggestions{padding:12px 15px 8px}
+  .chat-suggestions button{font-size:.76rem;padding:8px 11px}
+  .chat-form{padding:10px 15px}
+  .chat-form input{height:46px;font-size:.94rem}
+  .chat-form button{height:46px;font-size:.9rem}
+}
+@media(max-width:760px){
+  .ai-chat-section{left:10px;right:10px;bottom:76px;width:auto}
+  .chat-card{height:min(760px,calc(100dvh - 94px));max-height:calc(100dvh - 94px);min-height:0;border-radius:16px}
+  .chat-heading{padding:14px 14px 12px;gap:8px}
+  .chat-heading h2{font-size:1.02rem;line-height:1.25;max-width:none}
+  .chat-heading p{font-size:.78rem;line-height:1.4;max-width:none}
+  .chat-window{padding:13px 11px}
+  .chat-bubble{font-size:.9rem;line-height:1.55}
+  .chat-suggestions{max-height:100px;padding:9px 10px 6px}
+  .chat-form{padding:8px 10px}
+  .chat-form input{height:46px;min-height:46px;font-size:16px}
+  .chat-form button{height:46px}
+  .chat-disclaimer{max-height:48px;padding:0 10px 8px;font-size:.64rem}
+}
+@media(max-width:390px){
+  .chat-heading{padding:12px 12px 10px}
+  .chat-heading h2{font-size:.98rem}
+  .chat-heading p{font-size:.74rem}
+  .chat-status{display:none}
+  .chat-suggestions button{font-size:.66rem}
+}
+
 </style>
 </head>
 <body>
@@ -314,7 +375,7 @@ const ARJEE_CHAT_API = "https://arjee-ai-chat.arjeetechnology.workers.dev";
  const history=[];let busy=false;
  function openChat(){panel.classList.add('chat-open');panel.setAttribute('aria-hidden','false');setTimeout(()=>input.focus(),80);}
  function closeChat(){panel.classList.remove('chat-open');panel.setAttribute('aria-hidden','true');document.getElementById('chatLauncher')?.focus();}
- function addMessage(role,text){const row=document.createElement('div');row.className='chat-message '+role;const avatar=document.createElement('span');avatar.className='chat-avatar';avatar.textContent=role==='assistant'?'A':'You';const bubble=document.createElement('div');bubble.className='chat-bubble';bubble.textContent=text;row.append(avatar,bubble);windowEl.append(row);windowEl.scrollTop=windowEl.scrollHeight;return row;}
+ function addMessage(role,text){const row=document.createElement('div');row.className='chat-message '+role;const avatar=document.createElement('span');avatar.className='chat-avatar';avatar.textContent=role==='assistant'?'A':'You';const bubble=document.createElement('div');bubble.className='chat-bubble';bubble.textContent=text;row.append(avatar,bubble);windowEl.append(row);requestAnimationFrame(()=>{windowEl.scrollTop=windowEl.scrollHeight;});return row;}
  async function sendMessage(text){
   if(!text.trim()||busy)return;
   const clean=text.trim();addMessage('user',clean);
@@ -335,7 +396,7 @@ const ARJEE_CHAT_API = "https://arjee-ai-chat.arjeetechnology.workers.dev";
    const reason=err.name==='AbortError'?'The request took too long. Please try again.':(err.message||'Network or server error.');
    typing.querySelector('.chat-bubble').textContent='Sorry, I could not get a reply. '+reason+' You can also email arjeetechnology@gmail.com.';
    console.error('ARJEE chat error:',err);
-  }finally{busy=false;send.disabled=false;send.innerHTML='Send <span aria-hidden="true">➤</span>';input.focus();windowEl.scrollTop=windowEl.scrollHeight;}
+  }finally{busy=false;send.disabled=false;send.innerHTML='Send <span aria-hidden="true">➤</span>';input.focus();requestAnimationFrame(()=>{windowEl.scrollTop=windowEl.scrollHeight;});}
  }
  form.addEventListener('submit',e=>{e.preventDefault();sendMessage(input.value)});
  document.querySelectorAll('[data-prompt]').forEach(b=>b.addEventListener('click',()=>sendMessage(b.dataset.prompt)));
