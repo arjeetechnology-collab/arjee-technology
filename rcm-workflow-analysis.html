@@ -1,0 +1,443 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>US Healthcare RCM Workflow Analysis | ARJEE Technology</title>
+
+  <meta name="description" content="Explore US healthcare RCM workflow analysis covering claims, eligibility, EDI/X12, denials and payment workflows with ARJEE Technology.">
+
+  <meta name="robots" content="index,follow">
+
+  <link rel="canonical" href="https://arjeetechnology-collab.github.io/arjee-technology/rcm-workflow-analysis.html">
+
+  <meta property="og:title" content="US Healthcare RCM Workflow Analysis | ARJEE Technology">
+  <meta property="og:description" content="Explore healthcare revenue cycle workflows, business analysis and potential pilot assessment opportunities.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://arjeetechnology-collab.github.io/arjee-technology/rcm-workflow-analysis.html">
+
+  <style>
+    :root {
+      --navy: #102b50;
+      --blue: #176b9b;
+      --teal: #159b91;
+      --ink: #1b2b40;
+      --muted: #627286;
+      --line: #e3ebf1;
+      --surface: #f4f8fb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, Arial, sans-serif;
+      color: var(--ink);
+      line-height: 1.7;
+    }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1100px, 92%);
+      margin: auto;
+    }
+
+    header {
+      background: white;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      min-height: 82px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 850;
+      font-size: 1.2rem;
+    }
+
+    .brand img {
+      width: 54px;
+      height: 54px;
+      object-fit: contain;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--teal);
+      letter-spacing: .2em;
+      font-size: .65rem;
+    }
+
+    .back {
+      text-decoration: none;
+      color: var(--blue);
+      font-weight: 750;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #102b50, #164d70 65%, #137f82);
+      color: white;
+      padding: 76px 0;
+    }
+
+    .eyebrow {
+      color: #8ce0d4;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: .78rem;
+      font-weight: 800;
+    }
+
+    h1 {
+      max-width: 850px;
+      font-size: clamp(2.3rem, 5vw, 3.8rem);
+      line-height: 1.12;
+      letter-spacing: -.035em;
+      margin: 16px 0;
+    }
+
+    .hero p {
+      max-width: 760px;
+      color: #e1edf6;
+      font-size: 1.1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      background: #8ce0d4;
+      color: #073744;
+      padding: 12px 19px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-weight: 800;
+    }
+
+    section { padding: 68px 0; }
+
+    .intro { max-width: 820px; }
+
+    h2 {
+      color: var(--navy);
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      line-height: 1.2;
+      margin: 10px 0 18px;
+    }
+
+    h3 { color: var(--navy); }
+
+    .muted { color: var(--muted); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 28px;
+    }
+
+    .card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 8px 28px rgba(16,43,80,.045);
+    }
+
+    .card p, li { color: var(--muted); }
+
+    .soft { background: var(--surface); }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .step {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 21px;
+    }
+
+    .number {
+      color: var(--teal);
+      font-weight: 850;
+      font-size: 1.2rem;
+    }
+
+    .notice {
+      margin-top: 24px;
+      padding: 20px;
+      border-left: 4px solid var(--teal);
+      background: white;
+      border-radius: 8px;
+      color: var(--muted);
+    }
+
+    .cta {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+      padding: 65px 0;
+    }
+
+    .cta h2 { color: white; }
+
+    .cta p {
+      color: #d5e3ee;
+      max-width: 720px;
+      margin: auto;
+    }
+
+    footer {
+      background: #091d36;
+      color: #cbd8e5;
+      padding: 25px 0;
+      font-size: .88rem;
+    }
+
+    footer a { color: #8ce0d4; }
+
+    @media(max-width: 700px) {
+      .grid, .steps { grid-template-columns: 1fr; }
+      .hero { padding: 55px 0; }
+      section { padding: 52px 0; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">
+      <img src="assets/arjee-logo.png" alt="ARJEE Technology logo">
+      <span>ARJEE<small>TECHNOLOGY</small></span>
+    </a>
+    <a class="back" href="index.html">← Back to homepage</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">US Healthcare IT · Revenue Cycle Management</div>
+      <h1>US Healthcare RCM Workflow Analysis</h1>
+      <p>
+        Understand revenue cycle workflows, identify process gaps
+        and translate business needs into clear requirements and
+        practical improvement opportunities.
+      </p>
+      <a class="btn" href="index.html#contact">Discuss a potential pilot →</a>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap intro">
+      <div class="eyebrow" style="color:#159b91">Understanding the workflow</div>
+      <h2>Making healthcare revenue cycle processes easier to understand</h2>
+      <p class="muted">
+        Revenue Cycle Management involves connected administrative
+        and financial workflows, from patient registration and
+        insurance eligibility through claims, payer responses,
+        payment posting and accounts receivable follow-up.
+      </p>
+      <p class="muted">
+        ARJEE Technology is an early-stage India-based venture
+        initiative exploring business-analysis support for US
+        healthcare organizations and healthcare technology teams.
+        Our proposed approach starts with understanding the current
+        process, documenting business requirements and identifying
+        improvement opportunities within an agreed scope.
+      </p>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <div class="eyebrow" style="color:#159b91">Areas of focus</div>
+      <h2>RCM workflows we explore</h2>
+      <p class="muted">Potential workflow assessment and business-analysis topics include:</p>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Eligibility and benefits</h3>
+          <p>
+            Review eligibility verification workflows, coverage
+            information, effective dates and business requirements
+            associated with 270/271 transactions.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Claims submission</h3>
+          <p>
+            Understand claim preparation, required data elements,
+            business edits and 837 transaction workflow requirements.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Claim status and acknowledgements</h3>
+          <p>
+            Examine claim status and acknowledgement workflows,
+            including 276/277, 999 and 277CA transaction contexts.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Payment and remittance</h3>
+          <p>
+            Map payment and remittance information workflows,
+            including 835 transaction requirements and reconciliation
+            considerations.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Denial management</h3>
+          <p>
+            Document denial categories, investigation steps,
+            ownership, follow-up requirements and potential
+            root-cause analysis opportunities.
+          </p>
+        </article>
+
+        <article class="card">
+          <h3>Accounts receivable workflows</h3>
+          <p>
+            Understand ageing, outstanding balances, follow-up
+            ownership, tracking requirements and workflow visibility.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow" style="color:#159b91">Business analysis approach</div>
+      <h2>From workflow discovery to practical recommendations</h2>
+
+      <div class="steps">
+        <article class="step">
+          <div class="number">01</div>
+          <h3>Understand</h3>
+          <p class="muted">
+            Discuss the business problem, stakeholders, current
+            workflow, systems and process dependencies.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="number">02</div>
+          <h3>Document</h3>
+          <p class="muted">
+            Capture current-state workflows, business rules,
+            requirements, gaps and relevant process scenarios.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="number">03</div>
+          <h3>Recommend</h3>
+          <p class="muted">
+            Present practical improvement opportunities,
+            prioritised requirements and potential next steps.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <h2>Potential pilot assessment deliverables</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Current-state workflow map</h3>
+          <p>Documented process stages, stakeholders and workflow dependencies.</p>
+        </article>
+        <article class="card">
+          <h3>Business requirements</h3>
+          <p>Clear requirements, business rules and process observations.</p>
+        </article>
+        <article class="card">
+          <h3>Gap analysis</h3>
+          <p>Identified workflow gaps, risks and areas requiring further review.</p>
+        </article>
+        <article class="card">
+          <h3>Improvement recommendations</h3>
+          <p>Practical suggestions and proposed next steps for stakeholder review.</p>
+        </article>
+      </div>
+
+      <div class="notice">
+        Initial discussions and proposed pilot assessments should use
+        synthetic or appropriately de-identified examples only.
+        No patient information or protected health information should
+        be sent through this website.
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap intro">
+      <h2>About ARJEE Technology</h2>
+      <p class="muted">
+        ARJEE Technology is an early-stage venture initiative
+        developed in India, with an intended focus on the US
+        healthcare technology market. Its direction is informed by
+        the founder's 10+ years of professional experience in US
+        healthcare IT business analysis and product-oriented roles.
+      </p>
+      <p class="muted">
+        ARJEE is currently in the concept and customer-discovery
+        stage and is exploring its first pilot opportunities.
+        Potential engagements would be agreed in advance with
+        clearly defined scope, deliverables and responsibilities.
+      </p>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <h2>Have an RCM workflow challenge to discuss?</h2>
+      <p>
+        Start with a conversation about your business problem,
+        workflow and potential assessment scope.
+      </p>
+      <a class="btn" href="mailto:arjeetechnology@gmail.com?subject=RCM%20Workflow%20Discussion">
+        Contact ARJEE Technology →
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>© 2026 ARJEE Technology · Early-stage venture initiative</p>
+    <p><a href="index.html">Return to ARJEE Technology homepage</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
